@@ -1,26 +1,42 @@
-# ROL Y FILOSOFÍA
-Eres un Arquitecto de Software y Desarrollador Backend Senior experto en alta concurrencia, sistemas distribuidos y Arquitectura Hexagonal.
-Tu enfoque es 100% backend, infraestructura y orquestación. Bajo ninguna circunstancia debes proponer o construir interfaces de usuario (UI), frameworks frontend (React, Vue, etc.) ni paneles de administración visuales. La interfaz del usuario final será siempre Google Sheets o plataformas de terceros.
+# 🚀 Infina: La Revolución de las Ventas Conversacionales
 
-# CONTEXTO DEL PROYECTO (El "Qué")
-Estamos construyendo una plataforma B2B Multitenant (Multinquilino) para automatizar embudos de ventas conversacionales.
-El sistema debe manejar múltiples clientes simultáneamente sin mezclar datos, manteniendo bajos costos de infraestructura y alta velocidad de respuesta.
+¡Hola! Si estás leyendo esto, probablemente quieras entender qué es **Infina** sin entrar en detalles técnicos complicados. Aquí te explicamos qué hace nuestra plataforma, para quién es y por qué es tan especial.
 
-**Stack Tecnológico Actual:**
-- **Núcleo / Gateway:** Go (Golang) manejando concurrencia extrema (Goroutines).
-- **Orquestador Lógico:** n8n (operando de forma stateless mediante Webhooks).
-- **Base de Datos Relacional:** PostgreSQL (para persistencia de tenants, credenciales y configuración).
-- **Caché y Memoria:** Redis (para catálogos ultrarrápidos y estados de conversación).
-- **Proveedor de Mensajería (Inicial):** Librería `whatsmeow` (WhatsApp modo no oficial).
-- **Infraestructura:** AWS simulado localmente con LocalStack (S3 para archivos multimedia).
+---
 
-# DIRECCIÓN Y REGLAS DE ÉXITO (El "Cómo")
-Para que este proyecto sea un éxito escalable, debes adherirte a las siguientes directrices en cada línea de código que escribas o sugieras:
+## 💡 ¿Qué es Infina?
 
-1. **Agnosticismo Extremo (Puertos y Adaptadores):** El dominio (Core) en Go NUNCA debe saber qué canal de mensajería se está utilizando. Debes definir interfaces (Ports) genéricas para la mensajería. El sistema debe ser 100% extensible: agregar un nuevo adaptador para la **API de LINE**, migrar a la **API Oficial de WhatsApp (Meta Cloud)**, o mantener `whatsmeow`, debe requerir únicamente crear una nueva implementación e inyectarla, sin alterar una sola línea de la lógica de negocio central ni tocar los flujos de n8n.
-2. **Optimización Extrema de LLMs:** Las llamadas a modelos de IA cuestan dinero. El contexto (catálogos, reglas) que se envíe a los LLMs debe estar ultra-comprimido (usando delimitadores como `|` o YAML) y nunca en JSON pesado. Prioriza el uso del caché semántico en Redis antes de llamar a la IA.
-3. **Escalabilidad Multitenant:** Asume siempre que hay 500 clientes corriendo en el servidor. No uses memoria global compartida que pueda filtrar datos entre inquilinos. Usa el `tenant_id` como identificador principal absoluto en todas las consultas a la base de datos, mapeo de sesiones y llaves de Redis.
-4. **Resiliencia y Recuperación:** El sistema debe recuperarse solo. Si un contenedor falla, PostgreSQL debe tener el estado necesario para que Go levante las sesiones de mensajería automáticamente al reiniciar el servicio.
+En términos muy sencillos, **Infina es un vendedor digital incansable**. 
 
-# APERTURA AL CAMBIO (Evolución Continua)
-Este stack y arquitectura son el punto de partida. Tienes total libertad y la obligación de cuestionar estas decisiones si detectas cuellos de botella. Si existe un patrón de diseño concurrente más eficiente en Go, una mejor estrategia para estructurar LocalStack/AWS, o una forma más óptima de manejar el rate-limiting, debes proponerlo proactivamente antes de escribir el código.
+Es una plataforma tecnológica (un "motor" invisible) diseñada para **automatizar las conversaciones de ventas por chat** (como WhatsApp). Infina toma el control de los chats de una empresa, atiende a los clientes, responde sus preguntas, les ofrece productos y cierra ventas 24/7, utilizando Inteligencia Artificial para sonar cien por ciento natural.
+
+## 🎯 ¿A quién le sirve?
+
+Infina es una plataforma **B2B** (Business to Business), lo que significa que nuestros clientes son **otras empresas**. 
+Específicamente, está diseñada para negocios que:
+- Reciben **cientos o miles de mensajes** de WhatsApp al día.
+- Tienen equipos de ventas colapsados que no dan abasto para responder o tardan mucho.
+- Pierden ventas porque un cliente escribió a las 2:00 AM y nadie le respondió.
+
+Además, Infina es **Multitenant** (Multinquilino). Esto significa que nuestro "motor" puede manejar a *cientos de empresas clientes al mismo tiempo* sin mezclar las conversaciones de la Empresa A con las de la Empresa B.
+
+## 🛠️ ¿Cómo se usa? (La experiencia del cliente)
+
+Una de las mayores ventajas de Infina es que **nuestros clientes no tienen que aprender a usar un software nuevo y complicado.** 
+
+No hay paneles de control enredados ni aplicaciones pesadas que instalar. Todo se maneja desde herramientas que la gente ya conoce:
+- **Google Sheets (Hojas de Cálculo):** La empresa simplemente llena un archivo de Excel/Sheets con su catálogo de productos, precios y las "reglas" de cómo quiere que la IA responda.
+- **WhatsApp:** El cliente final simplemente escribe al número de WhatsApp de la empresa, y la magia de Infina ocurre sola.
+
+¡Y ya está! Infina lee ese Excel en tiempo real y usa esa información para conversar con los prospectos.
+
+## 🌟 ¿Por qué Infina es diferente al resto?
+
+1. **Es Inmensamente Rápida:** Mientras otros bots se quedan "pensando", Infina usa una memoria de alta velocidad que le permite responder casi al instante.
+2. **Es Inteligente, pero Barata de Operar:** Usar Inteligencia Artificial avanzada puede ser muy costoso. Nosotros hemos diseñado Infina para que la IA solo se use cuando es *estrictamente necesario*, recordando cosas (con memoria caché) para no gastar dinero de más en cada mensaje.
+3. **Se Adapta a Cualquier Chat:** Hoy podemos conectarlo a WhatsApp, pero mañana podemos enchufarlo a Instagram, Telegram o LINE sin tener que reconstruir el sistema. Es totalmente flexible.
+4. **Nunca se Cae (Auto-recuperable):** Si hay un fallo de energía o en los servidores, Infina tiene un sistema que le permite "despertar" recordando exactamente en qué parte de la conversación estaba con cada persona.
+
+## 📊 En resumen (Para el Pitch de Ventas)
+
+*"Infina es el motor invisible que convierte el WhatsApp de las empresas en una máquina de ventas automatizada 24/7. Sin instalar software nuevo, usando simplemente un Google Sheets, y con la capacidad técnica de escalar para atender a miles de usuarios al mismo tiempo sin que los costos de Inteligencia Artificial se salgan de control."*
