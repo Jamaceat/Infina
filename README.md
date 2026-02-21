@@ -1,6 +1,6 @@
 # 🚀 Infina: La Revolución de las Ventas Conversacionales
 
-¡Hola! Si estás leyendo esto, probablemente quieras entender qué es **Infina** sin entrar en detalles técnicos complicados. Aquí te explicamos qué hace nuestra plataforma, para quién es y por qué es tan especial.
+¡Hola! Si estás leyendo esto, probablemente quieras entender qué es **InfinaChatWebBussines** (no le hemos puesto nombre :P) sin entrar en detalles técnicos complicados. Aquí te explicamos qué hace nuestra plataforma, para quién es y por qué es tan especial.
 
 ---
 
